@@ -303,7 +303,7 @@ public class MainActivity extends Activity {
         body.put("language", hindi ? "hi" : "en");
         JSONArray recent = new JSONArray();
         int start = Math.max(0, history.length() - 13);
-        for (int i = start; i < history.length(); i++) {
+        for (int i = start; i < history.length() - 1; i++) {
             JSONObject item = history.optJSONObject(i);
             if (item != null && !"Thinking...".equals(item.optString("content")) && !"सोच रहा हूँ...".equals(item.optString("content"))) {
                 JSONObject entry = new JSONObject();
@@ -441,7 +441,6 @@ public class MainActivity extends Activity {
     private void persistHistory() { preferences.edit().putString("history", history.toString()).apply(); }
 
     private void clearConversation() {
-        history.length();
         while (history.length() > 0) history.remove(0);
         persistHistory();
         if (messages != null) messages.removeAllViews();
