@@ -1,0 +1,9 @@
+name = "jarvis-assistant-api"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+[[unsafe.bindings]]
+name = "RATE_LIMITER"
+type = "ratelimit"
+namespace_id = "1001"
+simple = { limit = 20, period = 60 }
